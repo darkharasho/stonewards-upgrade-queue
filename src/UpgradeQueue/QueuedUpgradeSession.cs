@@ -210,15 +210,15 @@ namespace UpgradeQueue
                 return false;
 
             if (InputManager.Instance == null || InputManager.Instance.CurrentInputState != InputManager.InputState.Gameplay)
-                return false;
+                return Refuse($"input state is {(InputManager.Instance != null ? InputManager.Instance.CurrentInputState.ToString() : "unavailable")}, not Gameplay");
 
             if (NetworkHelper.Instance == null || NetworkHelper.Instance.NetworkblockingState != NetworkHelper.BlockingState.None)
-                return false;
+                return Refuse($"the session is blocked ({(NetworkHelper.Instance != null ? NetworkHelper.Instance.NetworkblockingState.ToString() : "no NetworkHelper")})");
 
             var manager = RogueLikeUpgradeManager.Instance;
             var menu = Object.FindAnyObjectByType<RogueLikeUpgradeMenu>();
             if (manager == null || menu == null || GameManager.Instance.LocalPlayer == null)
-                return false;
+                return Refuse($"missing {(manager == null ? "upgrade manager" : menu == null ? "upgrade menu" : "local player")}");
 
             if (!QueueState.TryDequeue())
                 return false;
@@ -252,6 +252,12 @@ namespace UpgradeQueue
 
             Plugin.Log.LogInfo($"Opened queued upgrade ({QueueState.PendingCount} still pending)");
             return true;
+        }
+
+        private static bool Refuse(string reason)
+        {
+            Plugin.Log.LogInfo($"Can't open a queued upgrade yet: {reason}");
+            return false;
         }
 
         /// <summary>

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.9
+
+- The open-queue hotkey now works while you're moving or holding other keys. Before, pressing it while holding W, Shift or any other key did nothing.
+- When a queued upgrade can't open yet, the log now says why.
+
 ## 0.1.8
 
 - The `IdlePing` reminder now pulses every 1.5 seconds instead of every 4, and is a little brighter, so it reads as a steady pulse rather than an occasional flicker.
