@@ -1,0 +1,15 @@
+{
+  "$schema": "https://hml-share.project96.workers.dev/v1/catalog/schema.json",
+  "schema": 1,
+  "mods": [
+    {
+      "id": "upgrade-queue",
+      "name": "UpgradeQueue",
+      "description": "Queues level-up upgrade popups so they don't interrupt play. Open them later with a hotkey.",
+      "games": ["stonewards"],
+      "icon": "thunderstore/icon.png",
+      "readme": "thunderstore/README.md",
+      "dependencies": ["BepInEx-BepInExPack-5.4.2305"]
+    }
+  ]
+}
