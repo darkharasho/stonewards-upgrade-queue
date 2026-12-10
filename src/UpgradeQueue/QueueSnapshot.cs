@@ -36,8 +36,29 @@ namespace UpgradeQueue
             QueueState.Changed += _ => Save();
         }
 
+        private static bool _saveFailedLogged;
+
         /// <summary>Writes the queue for the current lobby. Only a client in a level is saved.</summary>
+        /// <remarks>
+        /// Runs from game patches. If a game update breaks a type the save uses, the error is raised
+        /// when <see cref="Write"/> is compiled, so it is caught here and never reaches the game.
+        /// </remarks>
         public static void Save()
+        {
+            try
+            {
+                Write();
+            }
+            catch (Exception e)
+            {
+                if (_saveFailedLogged)
+                    return;
+                _saveFailedLogged = true;
+                Plugin.Log.LogError($"Could not save the queue for rejoining; rejoin restore is off for this session: {e}");
+            }
+        }
+
+        private static void Write()
         {
             if (Paused || !InClientLevel(out var lobbyId))
                 return;
@@ -131,7 +152,7 @@ namespace UpgradeQueue
 
         private static bool InClientLevel(out ulong lobbyId)
         {
-            lobbyId = SteamLobby.Instance != null ? SteamLobby.Instance.currentLobbyID : 0uL;
+            lobbyId = LobbyService.Instance != null ? LobbyService.Instance.CurrentLobbyId : 0uL;
             return lobbyId != 0uL && NetworkClient.active && !NetworkServer.active
                 && GameManager.Instance != null && GameManager.Instance.SceneType == GameSceneType.Level
                 && NetworkHelper.Instance != null && RogueLikeUpgradeManager.Instance != null;
@@ -210,7 +231,17 @@ namespace UpgradeQueue
         [HarmonyPatch(typeof(NetworkHelper), "UserCode_TargetNotifyJoinedClass__NetworkConnectionToClient__PlayerClass__Boolean")]
         private static class RestoreOnJoinPatch
         {
-            private static void Postfix(bool restoredFromSession) => TryRestore(restoredFromSession);
+            private static void Postfix(bool restoredFromSession)
+            {
+                try
+                {
+                    TryRestore(restoredFromSession);
+                }
+                catch (Exception e)
+                {
+                    Plugin.Log.LogError($"Could not restore the queue after rejoining: {e}");
+                }
+            }
         }
 
         // Picks outside the queue, such as with queueing turned off, change the upgrade check.
