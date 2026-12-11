@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.10
+
+- Fixed for Stonewards 0.4.4: the mod loads again (the game replaced its Steam lobby class, which the mod used to restore your queue when you rejoin a run).
+
 ## 0.1.9
 
 - The open-queue hotkey now works while you're moving or holding other keys. Before, pressing it while holding W, Shift or any other key did nothing.

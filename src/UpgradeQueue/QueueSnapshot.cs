@@ -131,7 +131,7 @@ namespace UpgradeQueue
 
         private static bool InClientLevel(out ulong lobbyId)
         {
-            lobbyId = SteamLobby.Instance != null ? SteamLobby.Instance.currentLobbyID : 0uL;
+            lobbyId = LobbyService.Instance != null ? LobbyService.Instance.CurrentLobbyId : 0uL;
             return lobbyId != 0uL && NetworkClient.active && !NetworkServer.active
                 && GameManager.Instance != null && GameManager.Instance.SceneType == GameSceneType.Level
                 && NetworkHelper.Instance != null && RogueLikeUpgradeManager.Instance != null;
