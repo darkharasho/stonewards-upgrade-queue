@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.11
+
+- If a player's game never answers a level-up, nobody can open their queued upgrades until that player picks or leaves. Now the host ends a level-up that's been waiting for over 20 seconds, so the queue opens again. The normal upgrade screen picks on its own after 10 seconds, so nobody gets cut off. Only the host needs this version.
+
 ## 0.1.10
 
 - Fixed for Stonewards 0.4.4: the mod loads again (the game replaced its Steam lobby class, which the mod used to restore your queue when you rejoin a run).
