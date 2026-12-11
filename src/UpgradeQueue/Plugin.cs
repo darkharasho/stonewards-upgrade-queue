@@ -11,7 +11,7 @@ namespace UpgradeQueue
     {
         public const string PluginGuid = "com.darkharasho.stonewards.upgradequeue";
         public const string PluginName = "UpgradeQueue";
-        public const string PluginVersion = "0.1.11";
+        public const string PluginVersion = "0.1.12";
 
         internal static ManualLogSource Log;
         internal static ConfigEntry<bool> Enabled;
@@ -25,6 +25,7 @@ namespace UpgradeQueue
         internal static ConfigEntry<CounterCorner> CounterPosition;
         internal static ConfigEntry<int> CounterOffsetX;
         internal static ConfigEntry<int> CounterOffsetY;
+        internal static ConfigEntry<float> AfkVoteSeconds;
         internal static Plugin Instance;
 
         private Harmony _harmony;
@@ -72,6 +73,11 @@ namespace UpgradeQueue
                 new AcceptableValueRange<int>(-500, 500),
                 new ConfigurationManagerAttributes { DispName = "Counter offset Y", Order = 10 }));
 
+            AfkVoteSeconds = Config.Bind("Host", "AfkVoteSeconds", 10f, new ConfigDescription(
+                "Host only. If a player hasn't voted on the end-of-wave upgrade screen after this many seconds, the host votes for them at random, as the screen's own timer does when it runs out. Keeps a tabbed-out or AFK player from holding everyone up. 0 turns it off.",
+                new AcceptableValueRange<float>(0f, 60f),
+                new ConfigurationManagerAttributes { DispName = "Vote for AFK players after (seconds)", Order = 5 }));
+
             QueueSnapshot.Init();
 
             _harmony = new Harmony(PluginGuid);
@@ -88,6 +94,7 @@ namespace UpgradeQueue
             QueuedUpgradeSession.RefreshCardText();
             HudCounter.Update();
             Patches.StuckPhaseWatchdog.Update();
+            Patches.AfkEndOfWaveVote.Update();
         }
 
         private void OnDestroy()

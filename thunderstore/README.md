@@ -34,10 +34,11 @@ Edit in r2modman under **Config editor** → `com.darkharasho.stonewards.upgrade
 | HUD → PingIntensity | `1` | Ping strength from `0.25` (subtle) to `2` (bold): how far, bright and thick the rings are. |
 | HUD → CounterPosition | `TopRight` | `TopLeft`, `TopRight`, `BottomLeft` or `BottomRight`. |
 | HUD → CounterOffsetX / CounterOffsetY | `0` | Nudge the counter away from its corner, in UI pixels, if it overlaps other HUD elements. |
+| Host → AfkVoteSeconds | `10` | Host only. Votes at random for a player who hasn't voted on the end-of-wave upgrade screen after this many seconds, so an AFK player doesn't hold everyone up. `0` turns it off. |
 
 ## Not affected
 
-- End-of-wave upgrade votes and upgrade pickups work as normal.
+- End-of-wave upgrade votes and upgrade pickups work as normal, except that the host can vote for a player who isn't picking (see `AfkVoteSeconds`).
 
 ## Issues
 

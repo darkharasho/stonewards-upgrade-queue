@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.12
+
+- The open-queue hotkey now works while another level-up is waiting on other players. Before, it did nothing until everyone had picked. It still waits for the end-of-wave vote and the end screen.
+- New host option, `AfkVoteSeconds` (default 10): if a player hasn't voted on the end-of-wave upgrade screen by then, the host votes for them at random, as the screen does when its own (much longer) timer runs out. An AFK or tabbed-out player no longer holds everyone up. Set it to 0 to turn it off. Only the host needs it.
+
 ## 0.1.11
 
 - If a player's game never answers a level-up, nobody can open their queued upgrades until that player picks or leaves. Now the host ends a level-up that's been waiting for over 20 seconds, so the queue opens again. The normal upgrade screen picks on its own after 10 seconds, so nobody gets cut off. Only the host needs this version.

@@ -212,8 +212,19 @@ namespace UpgradeQueue
             if (InputManager.Instance == null || InputManager.Instance.CurrentInputState != InputManager.InputState.Gameplay)
                 return Refuse($"input state is {(InputManager.Instance != null ? InputManager.Instance.CurrentInputState.ToString() : "unavailable")}, not Gameplay");
 
-            if (NetworkHelper.Instance == null || NetworkHelper.Instance.NetworkblockingState != NetworkHelper.BlockingState.None)
-                return Refuse($"the session is blocked ({(NetworkHelper.Instance != null ? NetworkHelper.Instance.NetworkblockingState.ToString() : "no NetworkHelper")})");
+            // A level-up phase (RogueUpgrade) only waits on other players: this player's draft was
+            // queued and answered at once, the server ignores a second answer, and its close event
+            // does nothing to a screen with no pick yet. That's the same as a level-up landing while
+            // a queued upgrade is open, so it doesn't block opening. The end-of-wave vote and end
+            // screen take over the screen, so those still do, as does waiting to join a blocked session.
+            var helper = NetworkHelper.Instance;
+            if (helper == null)
+                return Refuse("no NetworkHelper");
+            if (helper.IsWaitingForBlockingState)
+                return Refuse("waiting for the session to unblock");
+            var blocking = helper.NetworkblockingState;
+            if (blocking != NetworkHelper.BlockingState.None && blocking != NetworkHelper.BlockingState.RogueUpgrade)
+                return Refuse($"the session is blocked ({blocking})");
 
             var manager = RogueLikeUpgradeManager.Instance;
             var menu = Object.FindAnyObjectByType<RogueLikeUpgradeMenu>();
